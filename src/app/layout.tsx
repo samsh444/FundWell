@@ -50,6 +50,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   >
                     Dashboard
                   </Link>
+                  <Link
+                    href="/accounts"
+                    className="text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"
+                  >
+                    Accounts
+                  </Link>
+                  <Link
+                    href="/transactions"
+                    className="text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"
+                  >
+                    Transactions
+                  </Link>
+                  <Link
+                    href="/categories"
+                    className="text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"
+                  >
+                    Categories
+                  </Link>
                   <UserButton />
                 </Show>
               </nav>
