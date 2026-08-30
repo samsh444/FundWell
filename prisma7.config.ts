@@ -8,8 +8,13 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
+  // This datasource.url is only used by the Prisma CLI (migrate, studio,
+  // db pull) -- it has no effect on the app's runtime queries, which go
+  // through the PrismaPg adapter in src/lib/prisma.ts using the pooled
+  // DATABASE_URL directly. CLI operations use a direct (non-pooled)
+  // connection because migrations rely on session-level behavior that
+  // Neon's transaction-mode pooler doesn't support.
   datasource: {
-    url: process.env["DATABASE_URL"],
-    directUrl: process.env["DATABASE_URL_UNPOOLED"],
+    url: process.env["DATABASE_URL_UNPOOLED"],
   },
 });
